@@ -6,8 +6,8 @@ STAGE_ROOT = Path(__file__).resolve().parents[1]
 
 DB_URL = get_database_url()
 
-# SQL file with silver table definitions for fact_billing_doc.
-SQL_PATH = STAGE_ROOT / "sql" / "201_fact_billing_doc.sql"
+# SQL file with silver table transformation for fact_billing_doc_pos.
+SQL_PATH = STAGE_ROOT / "sql" / "203_fact_billing_doc_pos.sql"
 
 
 def main() -> None:
@@ -20,7 +20,7 @@ def main() -> None:
     try:
         run_sql_file(conn, SQL_PATH)
         conn.commit()
-        print("Data loaded into silver.fact_billing_doc successfully")
+        print("Data loaded into silver.fact_billing_doc_pos successfully")
     except Exception:
         conn.rollback()
         raise

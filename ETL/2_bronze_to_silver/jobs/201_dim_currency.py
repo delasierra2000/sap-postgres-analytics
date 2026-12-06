@@ -1,13 +1,12 @@
 from pathlib import Path
+
 from common.db_connection import connect__postgres, get_database_url
 from common.db_load import run_sql_file
 
+
 STAGE_ROOT = Path(__file__).resolve().parents[1]
-
 DB_URL = get_database_url()
-
-# SQL file with silver table definitions for fact_billing_doc_pos.
-SQL_PATH = STAGE_ROOT / "sql" / "202_fact_billing_doc_pos.sql"
+SQL_PATH = STAGE_ROOT / "sql" / "201_dim_currency.sql"
 
 
 def main() -> None:
@@ -20,7 +19,7 @@ def main() -> None:
     try:
         run_sql_file(conn, SQL_PATH)
         conn.commit()
-        print("Data loaded into silver.fact_billing_doc_pos successfully")
+        print("Data loaded into silver.dim_currency successfully")
     except Exception:
         conn.rollback()
         raise
