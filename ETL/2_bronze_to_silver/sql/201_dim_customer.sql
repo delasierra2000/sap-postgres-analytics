@@ -1,3 +1,7 @@
+-- Purpose: Build silver.dim_customer from bronze.kna1.
+-- Dependencies: Run 001_deploy and 101_sap_catalog first.
+-- Mandant: 050.
+
 -- Insert data into silver.dim_customer from bronze.kna1, keeping only the latest operation per client.
 
 INSERT INTO silver.dim_customer (
@@ -29,9 +33,10 @@ FROM (
                 END
         ) AS rn
     FROM bronze.kna1 v
+    -- Keep the latest customer record per mandant and customer key.
 ) t
 WHERE rn = 1
-  AND mandt = '800'
+  AND mandt = '050'
   AND kunnr IS NOT NULL
 ON CONFLICT (cod_cliente)
 DO UPDATE SET
